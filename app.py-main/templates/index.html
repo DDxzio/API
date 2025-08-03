@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To-Do List</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+<form id="task-form" autocomplete="off">
+    <div class="top-inputs">
+        <input type="text" id="title" placeholder="Título da tarefa" required maxlength="100" />
+        <input type="date" id="due_date" required />
+    </div>
+    <div class="button-wrapper">
+        <button type="submit" aria-label="Adicionar tarefa">➕ Adicionar</button>
+    </div>
+</form>
+
+
+
+        <ul id="task-list" aria-live="polite" aria-label="To-Do List">
+            {% for task in tasks %}
+            <li class="task-item {% if task.done %}done{% endif %}">
+                <label>
+                    <input type="checkbox" {% if task.done %}checked{% endif %} data-id="{{ task.id }}" class="toggle-done" aria-checked="{{ 'true' if task.done else 'false' }}" />
+                    <span class="task-text">{{ task.title }} <small class="due-date">({{ task.due_date }})</small></span>
+                </label>
+                <button data-id="{{ task.id }}" class="delete-btn" aria-label="Excluir tarefa {{ task.title }}">✖</button>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+<script>
+const form = document.getElementById("task-form");
+const taskList = document.getElementById("task-list");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = document.getElementById("title").value.trim();
+    const due_date = document.getElementById("due_date").value;
+
+    if (!title) return alert("Por favor, insira o título da tarefa.");
+
+    const res = await fetch("/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, due_date })
+    });
+
+    if (res.ok) {
+        form.reset();
+        location.reload();
+    } else {
+        alert("Erro ao adicionar tarefa.");
+    }
+});
+
+taskList.addEventListener("click", async (e) => {
+    if (e.target.classList.contains("delete-btn")) {
+        const id = e.target.dataset.id;
+        const res = await fetch(`/tasks/${id}`, { method: "DELETE" });
+        if (res.ok) location.reload();
+        else alert("Erro ao excluir.");
+    }
+    else if (e.target.classList.contains("toggle-done")) {
+        const id = e.target.dataset.id;
+        const done = e.target.checked;
+        await fetch(`/tasks/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ done })
+        });
+    }
+});
+</script>
+</body>
+</html>

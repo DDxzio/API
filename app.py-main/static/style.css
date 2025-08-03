@@ -1,0 +1,173 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #4B2995 !important; /* Roxo escuro estilo Nubank */
+    margin: 0; padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    color: #faf8ff !important;
+}
+
+.container {
+    background: #fff;
+    margin: 40px 15px 60px;
+    padding: 25px 30px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(75, 41, 149, 0.15);
+    width: 100%;
+    max-width: 480px;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-3px);
+}
+
+h1 {
+    text-align: center;
+    color: #633bbc;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* NOVO layout para inputs */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+input[type="text"], input[type="date"] {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    font-size: 15px;
+    color: #4b2995;
+    background: #faf8ff;
+    transition: border-color 0.25s ease;
+}
+
+input[type="text"]:focus, input[type="date"]:focus {
+    outline: none;
+    border-color: #633bbc;
+    box-shadow: 0 0 8px rgba(99, 59, 188, 0.3);
+    background: #fff;
+}
+
+/* BOTÃO menor e mais fino */
+button {
+    background: #633bbc !important;
+    color: white !important;
+    border: none !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    font-size: 12.5px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    flex-shrink: 0 !important;
+    min-width: 90px !important;
+}
+
+button:hover {
+    background: #4a2b89 !important;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    background: #faf8ff;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(75, 41, 149, 0.1);
+    transition: background-color 0.25s ease;
+}
+
+.task-item:hover {
+    background-color: #f0ebff;
+}
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: #a399c7;
+}
+
+.task-text {
+    user-select: none;
+    font-size: 16px;
+    color: #4b2995;
+}
+
+.due-date {
+    font-size: 13px;
+    color: #9a8cc0;
+    margin-left: 8px;
+    font-style: italic;
+}
+
+.delete-btn {
+    background: #a987f5;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    user-select: none;
+}
+
+.delete-btn:hover {
+    background: #7e66d1;
+}
+
+/* RESPONSIVO */
+@media (max-width: 500px) {
+    .container {
+        margin: 25px 10px;
+        padding: 20px 20px 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .button-row {
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    button {
+        width: 100% !important;
+        font-size: 13px !important;
+        height: 36px !important;
+    }
+}
